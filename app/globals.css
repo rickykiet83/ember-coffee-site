@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Ember design tokens: "Night roast".
+ * Only these five colours exist. Tailwind's default colours are switched off.
+ * Tints of a palette colour (for example border-ink/15) are fine.
+ */
+@theme {
+  --color-*: initial;
+  --color-bg: #16110e;
+  --color-ink: #f2e8dc;
+  --color-primary: #e2602a;
+  --color-accent: #c9a86a;
+  --color-muted: #a39588;
+
+  /* Every corner is 4px. */
+  --radius-*: initial;
+  --radius-ui: 4px;
+  --radius-xs: 4px;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 4px;
+  --radius-4xl: 4px;
+
+  /* No shadows anywhere. */
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+}
+
+/*
+ * shadcn/ui colour names, mapped onto the palette.
+ * shadcn's "accent" is a hover surface, so it maps to an ink tint here.
+ * The gold Accent is for illustration only.
+ */
+@theme inline {
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-ink);
+  --color-card: color-mix(in oklab, var(--color-ink) 4%, var(--color-bg));
+  --color-card-foreground: var(--color-ink);
+  --color-popover: color-mix(in oklab, var(--color-ink) 6%, var(--color-bg));
+  --color-popover-foreground: var(--color-ink);
+  --color-primary-foreground: var(--color-bg);
+  --color-secondary: color-mix(in oklab, var(--color-ink) 8%, var(--color-bg));
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted-foreground: var(--color-muted);
+  --color-accent-foreground: var(--color-ink);
+  --color-destructive: var(--color-primary);
+  --color-border: color-mix(in oklab, var(--color-ink) 15%, transparent);
+  --color-input: color-mix(in oklab, var(--color-ink) 20%, transparent);
+  --color-ring: var(--color-primary);
+
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-display);
+}
+
+/* Section spacing: 4rem top and bottom on mobile, 6rem from 900px. */
+@utility section-y {
+  padding-block: 4rem;
+
+  @media (width >= 900px) {
+    padding-block: 6rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+
+  html {
+    @apply bg-bg font-sans text-ink antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-ink;
+  }
+
+  ::selection {
+    @apply bg-primary text-bg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/*
+ * Scroll reveal. Sections with data-reveal fade in and rise.
+ * The hidden state only applies once the inline script in layout.tsx has
+ * added .reveal-ready, so the page still shows without JavaScript.
+ */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.45s ease-out,
+    transform 0.45s ease-out;
+}
+
+.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
