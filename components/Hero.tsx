@@ -8,11 +8,13 @@ export default function Hero() {
       className="relative isolate flex min-h-svh items-end overflow-hidden section-y"
     >
       <HeroVideo className="absolute inset-0 -z-20 h-full w-full object-cover" />
-      {/* Flat dark overlay so the text stays readable over the video. */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-bg/65" />
+      {/* A light overlay keeps the video bright. The text gets its own darker
+          panel below, so it stays readable over the bright parts. */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-bg/35" />
 
       <div className="mx-auto w-full max-w-[1120px] px-6">
-        <div className="max-w-[40rem]">
+        {/* Negative margins keep the text lined up with the logo. */}
+        <div className="-mx-6 bg-bg/70 px-6 py-8 backdrop-blur-sm min-[900px]:mx-0 min-[900px]:-ml-8 min-[900px]:max-w-[40rem] min-[900px]:rounded-ui min-[900px]:p-8">
           <h1 className="font-display text-[clamp(2.5rem,7vw,4.5rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-balance">
             Coffee roasted this week, not last season.
           </h1>
