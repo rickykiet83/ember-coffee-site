@@ -14,15 +14,15 @@ export default function Story() {
         <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink/80">
           <p>
             Vietnam grows more coffee than almost anywhere, yet most of it
-            leaves the country as cheap commodity beans. We work with a handful
-            of family farms in Đắk Lắk and Lâm Đồng who pick ripe cherry by hand
+            leaves the country as cheap commodity beans. We work with four
+            family-run estates in Đắk Lắk and Lâm Đồng that pick ripe cherry by hand
             and dry it slowly, and we pay them well above the market price to
             keep doing it that way.
           </p>
           <p>
             The beans come to our small roaster in Wollongong, where we roast
             in 12 kg batches and taste every one. We keep the roast just light
-            enough that you can still tell one farm from another, then bag it
+            enough that you can still tell one estate from another, then bag it
             and post it while it&rsquo;s at its best.
           </p>
         </div>
