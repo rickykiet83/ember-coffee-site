@@ -22,7 +22,7 @@ export default function Hero() {
             Coffee roasted this week, not last season.
           </h1>
           <p className="mt-6 max-w-[32rem] text-lg leading-relaxed text-ink/85">
-            Small-batch beans from family farms in Vietnam&rsquo;s Central
+            Small-batch beans from family-run estates in Vietnam&rsquo;s Central
             Highlands, roasted in Wollongong and posted to your door.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">

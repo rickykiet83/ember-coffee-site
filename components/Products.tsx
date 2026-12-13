@@ -36,7 +36,7 @@ const coffees = [
     notes: ["Red apple", "Honey", "Jasmine"],
     brew: "Pour-over or AeroPress",
     description:
-      "A single origin from small farms around Đà Lạt, grown at 1,500 metres. Bright and clean, and a surprise if you only know Vietnamese coffee as strong.",
+      "A single origin from one family-run estate near Đà Lạt, grown at 1,500 metres. Bright and clean, and a surprise if you only know Vietnamese coffee as strong.",
     price: "$28",
     size: "250 g",
     image: "/images/product-yirgacheffe.webp",
