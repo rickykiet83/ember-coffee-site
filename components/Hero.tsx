@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import ButtonLink from "@/components/ButtonLink";
 import HeroVideo from "@/components/HeroVideo";
 
@@ -24,11 +25,18 @@ export default function Hero() {
             Small-batch beans from family farms in Vietnam&rsquo;s Central
             Highlands, roasted in Wollongong and posted to your door.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
             <ButtonLink href="#coffee">Shop coffee</ButtonLink>
-            <ButtonLink href="#story" variant="outline">
+            <a
+              href="#story"
+              className="group inline-flex items-center gap-2 text-[0.95rem] font-medium text-ink transition-colors duration-200 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
               Our story
-            </ButtonLink>
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+              />
+            </a>
           </div>
         </div>
       </div>
