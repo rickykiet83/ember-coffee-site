@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
-import RevealObserver from "@/components/RevealObserver";
 import "./globals.css";
 
 const plex = IBM_Plex_Sans({
@@ -38,7 +37,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         {children}
-        <RevealObserver />
       </body>
     </html>
   );

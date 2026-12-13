@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Products from "@/components/Products";
 import Proof from "@/components/Proof";
+import RevealObserver from "@/components/RevealObserver";
 import Story from "@/components/Story";
 
 export default function Home() {
@@ -22,6 +23,9 @@ export default function Home() {
         <Enquiry />
       </main>
       <Footer />
+      {/* Rendered last, so its effect runs once the sections above have
+          hydrated and adding is-revealed can't clash with hydration. */}
+      <RevealObserver />
     </>
   );
 }
