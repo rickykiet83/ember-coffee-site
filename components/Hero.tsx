@@ -5,29 +5,29 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="mx-auto grid max-w-[1120px] gap-10 px-6 section-y min-[900px]:grid-cols-[1fr_1.1fr] min-[900px]:items-center min-[900px]:gap-14"
+      className="relative isolate flex min-h-svh items-end overflow-hidden section-y"
     >
-      <div>
-        <p className="mb-5 text-sm font-medium tracking-[0.08em] text-primary uppercase">
-          Small-batch Vietnamese coffee
-        </p>
-        <h1 className="font-display text-[clamp(2.4rem,6vw,3.9rem)] leading-[1.04] font-semibold tracking-[-0.03em] text-balance">
-          Vietnamese coffee, roasted slow in Wollongong.
-        </h1>
-        <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-ink/80">
-          We buy from growers in Vietnam&rsquo;s Central Highlands, roast a few
-          batches each week and post them the same week, so your morning cup
-          tastes like the farm, not the shelf.
-        </p>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <ButtonLink href="#coffee">Shop the coffee</ButtonLink>
-          <ButtonLink href="#enquire" variant="outline">
-            Send an enquiry
-          </ButtonLink>
+      <HeroVideo className="absolute inset-0 -z-20 h-full w-full object-cover" />
+      {/* Flat dark overlay so the text stays readable over the video. */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-bg/65" />
+
+      <div className="mx-auto w-full max-w-[1120px] px-6">
+        <div className="max-w-[40rem]">
+          <h1 className="font-display text-[clamp(2.5rem,7vw,4.5rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-balance">
+            Coffee roasted this week, not last season.
+          </h1>
+          <p className="mt-6 max-w-[32rem] text-lg leading-relaxed text-ink/85">
+            Small-batch beans from family farms in Vietnam&rsquo;s Central
+            Highlands, roasted in Wollongong and posted to your door.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <ButtonLink href="#coffee">Shop coffee</ButtonLink>
+            <ButtonLink href="#story" variant="outline">
+              Our story
+            </ButtonLink>
+          </div>
         </div>
       </div>
-
-      <HeroVideo />
     </section>
   );
 }
