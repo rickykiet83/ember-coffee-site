@@ -1,5 +1,6 @@
 import Brew from "@/components/Brew";
 import Enquiry from "@/components/Enquiry";
+import { EnquiryCoffeesProvider } from "@/components/EnquiryCoffees";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -13,15 +14,18 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main>
-        <Hero />
-        <Proof />
-        <Products />
-        <Story />
-        <Brew />
-        <Faq />
-        <Enquiry />
-      </main>
+      {/* Shares the coffees added from the cards with the enquiry form. */}
+      <EnquiryCoffeesProvider>
+        <main>
+          <Hero />
+          <Proof />
+          <Products />
+          <Story />
+          <Brew />
+          <Faq />
+          <Enquiry />
+        </main>
+      </EnquiryCoffeesProvider>
       <Footer />
       {/* Rendered last, so its effect runs once the sections above have
           hydrated and adding is-revealed can't clash with hydration. */}

@@ -1,7 +1,9 @@
 "use client";
 
+import { X } from "lucide-react";
 import { useActionState, useState } from "react";
 import { sendEnquiry, type EnquiryState } from "@/app/actions";
+import { useEnquiryCoffees } from "@/components/EnquiryCoffees";
 import {
   Select,
   SelectContent,
@@ -26,11 +28,18 @@ function FieldError({ id, text }: { id: string; text?: string }) {
 }
 
 export default function Enquiry() {
+  const { coffees, remove, clear } = useEnquiryCoffees();
   const [state, formAction, pending] = useActionState(
-    sendEnquiry,
+    async (previous: EnquiryState, formData: FormData) => {
+      const result = await sendEnquiry(previous, formData);
+      if (result.status === "success") clear();
+      return result;
+    },
     initialState
   );
-  const [topic, setTopic] = useState("");
+  const [chosenTopic, setTopic] = useState("");
+  // Once a coffee is added, the topic defaults to buying coffee.
+  const topic = chosenTopic || (coffees.length > 0 ? "order" : "");
   const errors = state.errors ?? {};
   const values = state.values;
 
@@ -72,6 +81,31 @@ export default function Enquiry() {
         </div>
       ) : (
         <form action={formAction} noValidate className="grid gap-5">
+          {coffees.length > 0 && (
+            <div>
+              <p className="mb-2 text-sm font-medium">Coffees you&rsquo;re asking about</p>
+              <ul className="flex flex-wrap gap-2">
+                {coffees.map((coffee) => (
+                  <li
+                    key={coffee}
+                    className="inline-flex items-center gap-1 rounded-ui border border-ink/20 py-1 pr-1 pl-3 text-sm"
+                  >
+                    {coffee}
+                    <input type="hidden" name="coffees" value={coffee} />
+                    <button
+                      type="button"
+                      onClick={() => remove(coffee)}
+                      aria-label={`Remove ${coffee}`}
+                      className="inline-flex size-7 items-center justify-center rounded-ui text-muted transition-colors duration-200 hover:bg-ink/10 hover:text-ink focus-visible:outline-2 focus-visible:outline-primary"
+                    >
+                      <X aria-hidden="true" className="size-4" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="grid gap-5 min-[600px]:grid-cols-2">
             <div>
               <label htmlFor="name" className="mb-2 block text-sm font-medium">
@@ -122,6 +156,9 @@ export default function Enquiry() {
                 <SelectValue placeholder="Choose one" />
               </SelectTrigger>
               <SelectContent className="border border-ink/15">
+                <SelectItem value="order" className="py-2 text-base">
+                  Buying coffee
+                </SelectItem>
                 <SelectItem value="wholesale" className="py-2 text-base">
                   Wholesale for a cafe or office
                 </SelectItem>
@@ -139,13 +176,16 @@ export default function Enquiry() {
           <div>
             <label htmlFor="message" className="mb-2 block text-sm font-medium">
               Message
+              {coffees.length > 0 && (
+                <span className="font-normal text-muted"> (optional)</span>
+              )}
             </label>
             <textarea
               id="message"
               name="message"
               rows={5}
               defaultValue={values?.message}
-              required
+              required={coffees.length === 0}
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? "message-error" : undefined}
               className={`${fieldClass} resize-y`}

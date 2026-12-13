@@ -9,7 +9,7 @@ const questions = [
   {
     question: "Should I buy whole bean or ground?",
     answer:
-      "Whole bean stays fresh longest, so choose it if you have a grinder. If you don't, we'll grind to order for your brewer: phin, espresso, pour-over or plunger. Just pick it at checkout.",
+      "Whole bean stays fresh longest, so choose it if you have a grinder. If you don't, we'll grind to order for your brewer: phin, espresso, pour-over or plunger. Just tell us which in your enquiry.",
   },
   {
     question: "How fresh is the coffee when it arrives?",
