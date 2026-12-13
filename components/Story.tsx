@@ -5,17 +5,15 @@ export default function Story() {
     <section
       id="story"
       data-reveal
-      className="mx-auto grid max-w-[1120px] scroll-mt-6 gap-10 px-6 section-y min-[900px]:grid-cols-[240px_1fr] min-[900px]:items-center min-[900px]:gap-16"
+      className="mx-auto grid max-w-[1120px] scroll-mt-6 gap-10 px-6 section-y min-[900px]:grid-cols-2 min-[900px]:items-center min-[900px]:gap-16"
     >
-      {/* The source image is small (166 × 316), so it's kept narrow to stay
-          reasonably sharp. */}
       <Image
-        src="/images/story-coffee.webp"
-        alt="Illustration of two workers filling sacks of coffee beside terraced hillside plantings, with a sailing ship in the bay behind them"
-        width={166}
-        height={316}
-        sizes="240px"
-        className="mx-auto w-full max-w-[200px] rounded-ui min-[900px]:mx-0 min-[900px]:max-w-none"
+        src="/images/story-roastery.webp"
+        alt="A roaster scoops beans from a drum roaster in a brick roastery, beside sacks stamped Đắk Lắk and Lâm Đồng, Vietnam"
+        width={1344}
+        height={756}
+        sizes="(min-width: 900px) 530px, 100vw"
+        className="w-full rounded-ui"
       />
 
       <div>
