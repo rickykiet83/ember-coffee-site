@@ -12,9 +12,11 @@ export default function Hero() {
           panel below, so it stays readable over the bright parts. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-bg/35" />
 
-      <div className="mx-auto w-full max-w-[1120px] px-6">
+      {/* From 900px the text sits in the left column of two, so it never
+          crosses the middle of the hero and the cup stays clear. */}
+      <div className="mx-auto w-full max-w-[1120px] px-6 min-[900px]:grid min-[900px]:grid-cols-2">
         {/* Negative margins keep the text lined up with the logo. */}
-        <div className="-mx-6 bg-bg/70 px-6 py-8 backdrop-blur-sm min-[900px]:mx-0 min-[900px]:-ml-8 min-[900px]:max-w-[40rem] min-[900px]:rounded-ui min-[900px]:p-8">
+        <div className="-mx-6 bg-bg/70 px-6 py-8 backdrop-blur-sm min-[900px]:mx-0 min-[900px]:-ml-6 min-[900px]:rounded-ui min-[900px]:p-6">
           <h1 className="font-display text-[clamp(2.5rem,7vw,4.5rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-balance">
             Coffee roasted this week, not last season.
           </h1>
